@@ -21,7 +21,17 @@ function parcours(){
         return;
     }
     O_valeur.innerHTML = A_aleatoire[I_i];
+    couleur(O_valeur);
     I_i++;
+}
+
+function couleur(O_valeur){
+    if (O_valeur.innerHTML<0){
+        O_valeur.setAttribute("class", "bordure-bleue");
+    }
+    else if (O_valeur.innerHTML>0 && O_valeur.innerHTML<20){
+        O_valeur.setAttribute("class", "bordure-verte");
+    }
 }
 
 parcours();
