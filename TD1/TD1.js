@@ -12,8 +12,18 @@ for (let I_i=0; I_i<20; I_i++){
 console.log(A_aleatoire);
 
 var O_valeur = document.getElementById("modif");
+O_valeur.innerHTML = A_aleatoire[0];
+var I_i=0;
 
-for (let I_i=0; I_i<A_aleatoire.length ; I_i++){
-    const S_content = O_valeur.innerHTML;
+
+function parcours(){
+    if (I_i>A_aleatoire.length){
+        return;
+    }
     O_valeur.innerHTML = A_aleatoire[I_i];
+    I_i++;
 }
+
+parcours();
+setInterval(parcours,2000);
+
