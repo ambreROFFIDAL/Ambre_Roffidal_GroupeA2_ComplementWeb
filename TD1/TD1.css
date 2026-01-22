@@ -1,0 +1,19 @@
+.bordure-bleue{
+    border: 2px solid;
+    border-color : blue;
+}
+
+.bordure-verte{
+    border: 2px solid;
+    border-color : green;
+}
+
+.bordure-orange{
+    border: 2px solid;
+    border-color : orange;
+}
+
+.bordure-rouge{
+    border: 2px solid;
+    border-color : red;
+}
