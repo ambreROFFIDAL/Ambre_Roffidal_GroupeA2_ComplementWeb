@@ -5,7 +5,7 @@ function getRandomInt(min, max){
 }
 
 var A_aleatoire =[];
-for (let I_i=0; I_i<20; I_i++){
+for (let I_i=0; I_i<19; I_i++){
     A_aleatoire[I_i] = getRandomInt(-10, 40);
 
 }
@@ -22,6 +22,7 @@ function parcours(){
     }
     O_valeur.innerHTML = A_aleatoire[I_i];
     couleur(O_valeur);
+    message(O_valeur);
     I_i++;
 }
 
@@ -29,8 +30,28 @@ function couleur(O_valeur){
     if (O_valeur.innerHTML<0){
         O_valeur.setAttribute("class", "bordure-bleue");
     }
-    else if (O_valeur.innerHTML>0 && O_valeur.innerHTML<20){
+    else if (O_valeur.innerHTML>=0 && O_valeur.innerHTML<20){
         O_valeur.setAttribute("class", "bordure-verte");
+    }
+    else if (O_valeur.innerHTML>=20 && O_valeur.innerHTML<30){
+        O_valeur.setAttribute("class","bordure-orange");
+    }
+    else {
+        O_valeur.setAttribute("class", "bordure-rouge");
+    }
+}
+
+var O_phrase = document.getElementById("modification");
+function message(O_valeur){
+    if (O_valeur.innerHTML<0){
+        O_phrase.innerHTML = "Brrrrrrr, un peu froid ce matin, mets ta cagoule !";
+
+    }
+    else if (O_valeur.innerHTML >30){
+        O_phrase.innerHTML = "Caliente ! Vamos a la playa, ho hoho hoho !!";
+    }
+    else{
+        O_phrase.innerHTML ="";
     }
 }
 
