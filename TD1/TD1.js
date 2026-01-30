@@ -5,7 +5,7 @@ function getRandomInt(min, max){
 }
 
 var A_aleatoire =[];
-for (let I_i=0; I_i<19; I_i++){
+for (let I_i=0; I_i<20; I_i++){
     A_aleatoire[I_i] = getRandomInt(-10, 40);
 
 }
@@ -17,12 +17,13 @@ var I_i=0;
 
 
 function parcours(){
-    if (I_i>A_aleatoire.length){
+    if (I_i>=A_aleatoire.length){
         return;
     }
     O_valeur.innerHTML = A_aleatoire[I_i];
     couleur(O_valeur);
     message(O_valeur);
+    historique(O_valeur,I_i);
     I_i++;
 }
 
@@ -54,6 +55,17 @@ function message(O_valeur){
         O_phrase.innerHTML ="";
     }
 }
+
+
+var O_his = document.getElementById("historique");
+var A_ajout = [];
+function historique(O_valeur, I_i){
+    A_ajout[I_i]=O_valeur.innerHTML;
+    console.log(A_ajout);
+    O_his.innerHTML = A_ajout;
+
+}
+
 
 parcours();
 setInterval(parcours,2000);
