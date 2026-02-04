@@ -5,7 +5,8 @@ class Temp{
         this.A_aleatoire=[];
         this.O_valeur=document.getElementById("modif");
         this.O_phrase=document.getElementById("modification");
-        this.O_his = document.getElementById("historique");
+        this.O_his = document.getElementById("liste-historique");
+        this.O_table = document.getElementById("table-historique");
         this.A_ajout = [];
         this.timer=null;
         this.I_i=0;
@@ -19,9 +20,8 @@ class Temp{
         return Math.floor(Math.random() * (max - min)) + min;
     }
 
-    parcours(A_aleatoire){
+    parcours(){
         console.log("fonction parcours appelé");
-        this.O_valeur.innerHTML = this.A_aleatoire[0];
         if (this.I_i>=this.A_aleatoire.length){
             return;
         }
@@ -29,7 +29,7 @@ class Temp{
         this.couleur();
         this.message();
         this.historique(this.I_i);
-        this.I_i++;
+        ++ this.I_i;
         
     }
 
@@ -42,7 +42,7 @@ class Temp{
         }
         console.log(this.A_aleatoire);
 
-        this.timer=setInterval(()=>this.parcours(this.A_aleatoire), 2000);
+        this.timer=setInterval(()=>this.parcours(), 500);
 
         console.log("appel parcours");
     
@@ -89,7 +89,20 @@ class Temp{
     //var A_ajout = [];
     historique(I_i){
         this.A_ajout[I_i]=this.O_valeur.innerHTML;
-        this.O_his.innerHTML = this.A_ajout;
+        this.afficherhistorique(this.O_valeur.innerHTML);
+
+    }
+
+    afficherhistorique(valeur){
+        console.log("fonction afficher historique");
+        const ligne = document.createElement("tr");
+        const celluleTemp = document.createElement("td");
+
+        celluleTemp.textContent = valeur + "°C";
+
+        ligne.appendChild(celluleTemp);
+
+        this.O_table.prepend(ligne);
 
     }
 
