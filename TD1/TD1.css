@@ -17,3 +17,7 @@
     border: 2px solid;
     border-color : red;
 }
+
+.hidden{
+    display : none;
+}

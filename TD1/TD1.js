@@ -10,6 +10,8 @@ class Temp{
         this.A_ajout = [];
         this.timer=null;
         this.I_i=0;
+        this.onglets = document.querySelectorAll("button");
+        this.panneaux = document.querySelectorAll("section");
 
     }
 
@@ -106,10 +108,29 @@ class Temp{
 
     }
 
+    initOnglets() {
+        this.onglets.forEach(onglet => {
+            onglet.addEventListener('click', (e) => {
+                this.onglets.forEach(t => {
+                    t.setAttribute('aria-selected', 'false');
+                    t.setAttribute('tabindex', '-1');
+                });
+                this.panneaux.forEach(p => p.classList.add('hidden'));
+                const target = e.target;
+                const panelId = target.getAttribute('aria-controls');
+                target.setAttribute('aria-selected', 'true');
+                target.setAttribute('tabindex', '0');
+                document.getElementById(panelId).classList.remove('hidden');
+            });
+        });
+    }
+
 }
+
 
 document.addEventListener('DOMContentLoaded', ()=>{
     const app = new Temp();
+    app.initOnglets();
     app.demarrer();
 });
 
