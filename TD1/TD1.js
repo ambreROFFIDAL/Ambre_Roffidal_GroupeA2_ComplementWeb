@@ -8,6 +8,8 @@ class Temp{
         this.O_his = document.getElementById("historique");
         this.A_ajout = [];
         this.timer=null;
+        this.I_i=0;
+
     }
 
 
@@ -17,12 +19,33 @@ class Temp{
         return Math.floor(Math.random() * (max - min)) + min;
     }
 
+    parcours(A_aleatoire){
+        console.log("fonction parcours appelé");
+        this.O_valeur.innerHTML = this.A_aleatoire[0];
+        if (this.I_i>=this.A_aleatoire.length){
+            return;
+        }
+        this.O_valeur.innerHTML = this.A_aleatoire[this.I_i];
+        this.couleur();
+        this.message();
+        this.historique(this.I_i);
+        this.I_i++;
+        
+    }
+
+
+
     demarrer(){
         for (let I_i=0; I_i<20; I_i++){
             this.A_aleatoire[I_i] = this.getRandomInt(-10, 40);
+
+        }
         console.log(this.A_aleatoire);
-        this.timer=setInterval(()=>this.parcours(), 2000);
-    }
+
+        this.timer=setInterval(()=>this.parcours(this.A_aleatoire), 2000);
+
+        console.log("appel parcours");
+    
     }
 
     //var A_aleatoire =[];
@@ -30,18 +53,7 @@ class Temp{
     //var O_valeur = document.getElementById("modif");
 
 
-    parcours(){
-        this.O_valeur.innerHTML = this.A_aleatoire[0];
-        var I_i=0;
-        if (I_i>=this.A_aleatoire.length){
-            return;
-        }
-        this.O_valeur.innerHTML = this.A_aleatoire[I_i];
-        this.couleur();
-        this.message();
-        this.historique(I_i);
-        I_i++;
-    }
+
 
     couleur(){
         if (this.O_valeur.innerHTML<0){
@@ -77,7 +89,6 @@ class Temp{
     //var A_ajout = [];
     historique(I_i){
         this.A_ajout[I_i]=this.O_valeur.innerHTML;
-        console.log(this.A_ajout);
         this.O_his.innerHTML = this.A_ajout;
 
     }
